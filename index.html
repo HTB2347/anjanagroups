@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css"><link rel="canonical" href="https://anjanagroups.com/"><meta property="og:image" content="https://anjanagroups.com/og.png"><meta property="og:url" content="https://anjanagroups.com/"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Anjana Trading Company","alternateName":"అంజనా ట్రేడింగ్ కంపెనీ","description":"Broken rice (nukalu, cheeru) trading. Any quantity, across India. Own rice mill.","url":"https://anjanagroups.com/","logo":"https://anjanagroups.com/logo.svg","image":"https://anjanagroups.com/og.png","telephone":"+91-81067-77006","email":"info@anjanagroups.com","taxID":"36CAMPM4268G2ZB","slogan":"True weight. Trusted word.","areaServed":"IN","address":{"@type":"PostalAddress","streetAddress":"Karaigudem, VM Banjar","addressLocality":"Penuballi","addressRegion":"Telangana","postalCode":"507302","addressCountry":"IN"},"sameAs":["https://instagram.com/anjanatradingcompany"]}</script></head><body>
 <header><div class="wrap"><a class="brand" href="./"><img src="logo.svg" alt="">ANJANA</a>
-<button class="mb" aria-label="Menu">☰</button><nav><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="mills.html">For rice mills</a><a class="cta" href="tel:+918106777006">Call for rate</a></nav></div></header><main>
+<button class="mb" aria-label="Menu">☰</button><nav><a href="#about">About</a><a href="#faq">FAQ</a><a href="blog.html">Blog</a><a href="#contact">Contact</a><a href="mills.html">For rice mills</a><a class="cta" href="tel:+918106777006">Call for rate</a></nav></div></header><main>
 <section class="hero"><div class="wrap">
 <img src="logo.svg" alt="Anjana Trading Company logo">
 <h1>Anjana Trading Company</h1>
@@ -30,6 +30,20 @@ Anjana Trading Company is a broken rice trading firm in Penuballi, Khammam Distr
 </div>
 </div></section>
 
+<section id="numbers"><div class="wrap">
+<h2>Broken rice in numbers</h2><span class="te">అంకెల్లో నూకలు</span>
+<div class="stats">
+<div><b>150 MT</b><span>India's rice production, now the world's largest</span><span class="te">ప్రపంచంలో అత్యధిక బియ్యం ఉత్పత్తి</span><a href="https://www.newsonair.gov.in/" target="_blank" rel="noopener">Govt. of India, 2025-26</a></div>
+<div><b>17.4 MT</b><span>Telangana's rice output, India's no. 2 state</span><span class="te">దేశంలో రెండో స్థానం తెలంగాణ</span><a href="https://telanganatoday.com/how-did-telangana-become-second-largest-rice-producer" target="_blank" rel="noopener">RBI State Statistics, 2024-25</a></div>
+<div><b>10–25%</b><span>of paddy comes out as broken rice in milling</span><span class="te">వడ్లలో 10–25% నూకలు</span><a href="https://ask.ifas.ufl.edu/publication/AG438/pdf" target="_blank" rel="noopener">University of Florida IFAS</a></div>
+<div><b>~85%</b><span>starch in broken rice, pure energy</span><span class="te">నూకల్లో 85% పిండి పదార్థం</span><a href="https://www.feedipedia.org/node/748" target="_blank" rel="noopener">Feedipedia / FAO</a></div>
+<div><b>E20</b><span>20% ethanol in petrol, reached in 2025, 5 years early</span><span class="te">పెట్రోల్‌లో 20% ఇథనాల్</span><a href="https://www.newsonair.gov.in/india-hits-20-ethanol-blending-in-petrol-5-years-ahead-of-target-union-minister-hardeep-singh-puri" target="_blank" rel="noopener">News on AIR, 2025</a></div>
+<div><b>73.5%</b><span>of India's ethanol now made from grain</span><span class="te">ఇథనాల్‌లో 73% ధాన్యాల నుంచే</span><a href="https://openthemagazine.com/india/india-hits-1999-ethanol-blending-in-petrol-as-grains-supply-nearly-three-quarters-of-its-ethanol" target="_blank" rel="noopener">Open, 2025-26</a></div>
+<div><b>72 lakh t</b><span>FCI rice set aside for ethanol in 2026-27</span><span class="te">ఇథనాల్‌కు 72 లక్షల టన్నుల బియ్యం</span><a href="https://www.chinimandi.com/centre-raises-fci-rice-allocation-for-ethanol-production-to-72-lakh-tonnes/" target="_blank" rel="noopener">ChiniMandi, 2026</a></div>
+<div><b>40–45%</b><span>broken rice possible in broiler chicken feed</span><span class="te">కోళ్ళ దాణాలో 45% వరకు</span><a href="https://www.feedipedia.org/node/748" target="_blank" rel="noopener">Feedipedia / FAO</a></div>
+</div>
+<p class="lead" style="font-size:14px"><a href="blog.html">Read our guides on broken rice →</a></p>
+</div></section>
 <section><div class="wrap">
 <h2>Work with us</h2><span class="te">మాతో వ్యాపారం</span>
 <div class="two">
@@ -78,6 +92,6 @@ document.querySelector('.mb').onclick=function(){document.querySelector('nav').c
 document.querySelectorAll('nav a').forEach(function(a){a.onclick=function(){document.querySelector('nav').classList.remove('open')}});
 var h=document.querySelector('header');addEventListener('scroll',function(){h.classList.toggle('sh',scrollY>10)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('section:not(.hero) h2, .strip>div, .steps>div, .two>a, .card, .soon, .faq details, .ig, .facts, .lead').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+document.querySelectorAll('section:not(.hero) h2, .stats>div, .post, .strip>div, .steps>div, .two>a, .card, .soon, .faq details, .ig, .facts, .lead').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
 var sb=document.querySelector('.share');if(sb)sb.onclick=function(){var d={title:document.title,url:location.href};if(navigator.share)navigator.share(d);else location.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href)};
 </script></body></html>
