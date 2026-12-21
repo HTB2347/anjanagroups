@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anjanagroups.com/sitemap.xml
