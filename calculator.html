@@ -47,7 +47,7 @@
 </div></div></section>
 <section class="alt"><div class="wrap"><h2>How we count it</h2><span class="te">ఎలా లెక్కించాం</span>
 <div class="steps">
-<div><b>Extra water</b><span class="te">అదనపు నీళ్లు</span><small>Load × (moisture in the load − moisture you want). 10 tonnes at 16% instead of 12% is 400 kg.</small></div>
+<div><b>Extra water</b><span class="te">అదనపు నీళ్లు</span><small>Load × (moisture in the load − moisture you want) ÷ (100 − moisture you want). 10 tonnes at 16% instead of 12% is about 455 kg.</small></div>
 <div><b>Stones, mud and husk</b><span class="te">రాళ్లు, మట్టి, పొట్టు</span><small>Load × stones %. 2% of 10 tonnes is 200 kg.</small></div>
 <div><b>Your real rate</b><span class="te">నిజమైన రేటు</span><small>Money you paid ÷ useful broken rice.</small></div>
 </div>
@@ -64,8 +64,10 @@ function count(n){cancelAnimationFrame(tm);if(calm||!seen){shown=n;$('ukg').text
 function party(){if(!seen){due=true;return}due=false;var g=$('good'),c=$('conf');g.classList.remove('go');void g.offsetWidth;g.classList.add('go');if(calm)return;c.textContent='';
  for(var i=0;i<44;i++){var e=document.createElement('i'),a=Math.random()*6.283,d=90+Math.random()*170;e.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d*.8-50)+'px;--r:'+(Math.random()*900-450)+'deg;background:'+['#FFD21F','#FF4D4D','#FFFFFF','#5CF08A','#FF9F1C'][i%5]+';animation-delay:'+Math.random()*.15+'s';c.appendChild(e)}}
 function val(k){var e=$(k),v=parseFloat(e.value);if(isNaN(v))return +e.defaultValue||0;return Math.min(+e.max,Math.max(+e.min,v))}
+// % of the load to dry off so the rest is at the wanted moisture; the dried load weighs less, so divide by 100-want
+function water(have,want){return have>want?100*(have-want)/(100-want):0}
 function calc(){
- var L=val('load')*1000,wp=Math.max(0,val('moist')-val('want')),sp=val('stone'),w=L*wp/100,s=L*sp/100,t=w+s,g=L-t,r=Math.max(0,parseFloat($('rate').value)||0),per=+$('per').value;
+ var L=val('load')*1000,wp=water(val('moist'),val('want')),sp=val('stone'),w=L*wp/100,s=L*sp/100,t=w+s,g=L-t,r=Math.max(0,parseFloat($('rate').value)||0),per=+$('per').value;
  var ok=wp==0&&sp<=2;$('bad').hidden=ok;$('good').hidden=!ok;$('res').classList.toggle('good',ok);$('mini').classList.toggle('good',ok);count(g);if(ok&&!was)party();was=ok;
  $('ml').innerHTML=ok?'<span class="te">✓ మంచి లోడ్!</span><small>Good load</small>':'<span class="te">పనికిరానిది</span><small>Not useful</small>';
  $('kg').textContent=nf(t);$('mkg').textContent=nf(ok?g:t);$('wkg').textContent=nf(w)+' kg';$('skg').textContent=nf(s)+' kg';$('gkg').textContent=nf(g)+' kg';
@@ -96,11 +98,4 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=e
 </div></section>
 <footer><div class="wrap"><div><b>Anjana Trading Company</b> · <span class="te">తూకంలో నిజం, మాటలో నమ్మకం</span></div>
 <div class="row"><span>GSTIN 36GTZPM7704M1ZK</span><span>© 2026</span></div><button class="share">Share this page</button></div></footer>
-<a class="wa" href="https://wa.me/918106777006?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20%E0%B0%A8%E0%B1%82%E0%B0%95%E0%B0%B2%20%E0%B0%B0%E0%B1%87%E0%B0%9F%E0%B1%81%20%E0%B0%95%E0%B0%BE%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20Hello%2C%20please%20share%20the%20broken%20rice%20rate.">WhatsApp</a><div class="bar"><a href="tel:+918106777006">📞 Call for rate</a><a href="https://wa.me/918106777006?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20%E0%B0%A8%E0%B1%82%E0%B0%95%E0%B0%B2%20%E0%B0%B0%E0%B1%87%E0%B0%9F%E0%B1%81%20%E0%B0%95%E0%B0%BE%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20Hello%2C%20please%20share%20the%20broken%20rice%20rate.">WhatsApp</a></div><script>
-document.querySelector('.mb').onclick=function(){document.querySelector('nav').classList.toggle('open')};
-document.querySelectorAll('nav a').forEach(function(a){a.onclick=function(){document.querySelector('nav').classList.remove('open')}});
-var h=document.querySelector('header');addEventListener('scroll',function(){h.classList.toggle('sh',scrollY>10)});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('section:not(.hero) h2, .stats>div, .post, .strip>div, .steps>div, .two>a, .card, .soon, .faq details, .ig, .facts, .lead').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
-var sb=document.querySelector('.share');if(sb)sb.onclick=function(){var d={title:document.title,url:location.href};if(navigator.share)navigator.share(d);else location.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href)};
-</script></body></html>
+<a class="wa" href="https://wa.me/918106777006?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20%E0%B0%A8%E0%B1%82%E0%B0%95%E0%B0%B2%20%E0%B0%B0%E0%B1%87%E0%B0%9F%E0%B1%81%20%E0%B0%95%E0%B0%BE%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20Hello%2C%20please%20share%20the%20broken%20rice%20rate.">WhatsApp</a><div class="bar"><a href="tel:+918106777006">📞 Call for rate</a><a href="https://wa.me/918106777006?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20%E0%B0%A8%E0%B1%82%E0%B0%95%E0%B0%B2%20%E0%B0%B0%E0%B1%87%E0%B0%9F%E0%B1%81%20%E0%B0%95%E0%B0%BE%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20Hello%2C%20please%20share%20the%20broken%20rice%20rate.">WhatsApp</a></div><script src="site.js"></script></body></html>
