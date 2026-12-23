@@ -22,14 +22,19 @@
 <div class="cf cfr"><label for="rate"><span class="te">మీరు కొన్న రేటు (ఇష్టమైతే)</span><small>Rate you paid (optional)</small></label>
 <span class="cn"><i>₹</i><input id="rate" type="number" inputmode="decimal" min="0" step="1" placeholder="0"><select id="per" aria-label="Rate per"><option value="100">క్వింటాల్ / quintal</option><option value="1">కిలో / kg</option></select></span></div>
 <p class="ch"><span class="te">మీ నంబర్లు మీ ఫోన్‌లోనే ఉంటాయి.</span>Your numbers stay on your phone. We do not see them.</p>
-<a class="cmini" href="#res"><span id="ml"><span class="te">పనికొచ్చే నూకలు</span><small>Useful broken rice</small></span><b><span id="mkg">9,900</span> kg ↓</b></a>
+<a class="cmini good" id="mini" href="#res"><span id="ml"><span class="te">✓ మంచి లోడ్!</span><small>Good load</small></span><b><span id="mkg">9,900</span> kg ↓</b></a>
 </form>
-<div class="cres" id="res" aria-live="polite">
+<div class="cres good" id="res" aria-live="polite">
 <span class="cex" id="ex"><span class="te">ఉదాహరణ</span> · Example</span>
 <div id="bad" hidden><p class="ct"><span class="te">డబ్బు ఇచ్చారు, కానీ పనికిరానిది</span><small>Paid for, but not useful</small></p>
 <p class="cbig"><b id="kg">600</b> <span><span class="te">కిలోలు</span> kg</span></p></div>
-<div id="good"><p class="ct"><span class="te">మంచి లోడ్! పనికొచ్చే నూకలు</span><small>Good load! Useful broken rice</small></p>
-<p class="cbig"><b id="ukg">9,900</b> <span><span class="te">కిలోలు</span> kg</span></p></div>
+<div id="good" class="win"><div class="rays" aria-hidden="true"></div><div class="conf" id="conf" aria-hidden="true"></div>
+<svg class="medal" viewBox="0 0 120 132" aria-hidden="true"><path d="M36 78 22 128l22-9 14 13 8-44zM84 78l14 50-22-9-14 13-8-44z" fill="#C8102E"/><path d="M36 78 22 128l22-9 3-36zM84 78l14 50-22-9-3-36z" fill="#9C0B22"/>
+<path d="M60.0 2.0L68.6 8.8L79.1 5.8L84.4 15.4L95.4 16.6L96.6 27.6L106.2 32.9L103.2 43.4L110.0 52.0L103.2 60.6L106.2 71.1L96.6 76.4L95.4 87.4L84.4 88.6L79.1 98.2L68.6 95.2L60.0 102.0L51.4 95.2L40.9 98.2L35.6 88.6L24.6 87.4L23.4 76.4L13.8 71.1L16.8 60.6L10.0 52.0L16.8 43.4L13.8 32.9L23.4 27.6L24.6 16.6L35.6 15.4L40.9 5.8L51.4 8.8z" fill="#FFC61A"/><circle cx="60" cy="52" r="38" fill="#FFF3C4"/><circle cx="60" cy="52" r="33" fill="#12A150"/><path d="m43 53 12 13 23-27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="wt" lang="te">మంచి లోడ్!</p><p class="wr"><span>GOOD LOAD</span></p>
+<p class="wn"><b id="ukg">9,900</b><span>kg</span></p>
+<p class="wl"><span class="te">పనికొచ్చే నూకలు</span> <small>Useful broken rice</small></p>
+<ul class="wy"><li><span class="te">తేమ బాగుంది</span><small>Moisture is good</small></li><li><span class="te">రాళ్లు తక్కువ</span><small>Few stones</small></li></ul></div>
 <p class="cs"><span class="te">ప్రతి 100 బస్తాల్లో</span> <small>Out of every 100 bags</small></p>
 <div class="cbag" id="bags" role="img"></div>
 <ul class="cl"><li><i class="w"></i><span><span class="te">అదనపు నీళ్లు</span> <small>Extra water</small></span><b id="wkg"></b></li>
@@ -53,11 +58,16 @@
 var $=function(i){return document.getElementById(i)},ids=['load','moist','want','stone'],B=$('bags'),h='';
 for(var i=0;i<100;i++)h+='<i><u></u></i>';B.innerHTML=h;var cells=B.querySelectorAll('u');
 var nf=function(n,d){return n.toLocaleString('en-IN',{maximumFractionDigits:d||0})};
+var was=false,seen=false,due=false,shown=0,tm=0,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(n){cancelAnimationFrame(tm);if(calm||!seen){shown=n;$('ukg').textContent=nf(n);return}
+ var a=shown,t0=0;(function f(t){t0=t0||t;var q=t?Math.min(1,(t-t0)/600):0;shown=a+(n-a)*(1-Math.pow(1-q,3));$('ukg').textContent=nf(q<1?shown:n);if(q<1)tm=requestAnimationFrame(f)})(0)}
+function party(){if(!seen){due=true;return}due=false;var g=$('good'),c=$('conf');g.classList.remove('go');void g.offsetWidth;g.classList.add('go');if(calm)return;c.textContent='';
+ for(var i=0;i<44;i++){var e=document.createElement('i'),a=Math.random()*6.283,d=90+Math.random()*170;e.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d*.8-50)+'px;--r:'+(Math.random()*900-450)+'deg;background:'+['#FFD21F','#FF4D4D','#FFFFFF','#5CF08A','#FF9F1C'][i%5]+';animation-delay:'+Math.random()*.15+'s';c.appendChild(e)}}
 function val(k){var e=$(k),v=parseFloat(e.value);if(isNaN(v))return +e.defaultValue||0;return Math.min(+e.max,Math.max(+e.min,v))}
 function calc(){
  var L=val('load')*1000,wp=Math.max(0,val('moist')-val('want')),sp=val('stone'),w=L*wp/100,s=L*sp/100,t=w+s,g=L-t,r=Math.max(0,parseFloat($('rate').value)||0),per=+$('per').value;
- var ok=wp==0&&sp<=2;$('bad').hidden=ok;$('good').hidden=!ok;$('ukg').textContent=nf(g);
- $('ml').innerHTML=ok?'<span class="te">పనికొచ్చే నూకలు</span><small>Useful broken rice</small>':'<span class="te">పనికిరానిది</span><small>Not useful</small>';
+ var ok=wp==0&&sp<=2;$('bad').hidden=ok;$('good').hidden=!ok;$('res').classList.toggle('good',ok);$('mini').classList.toggle('good',ok);count(g);if(ok&&!was)party();was=ok;
+ $('ml').innerHTML=ok?'<span class="te">✓ మంచి లోడ్!</span><small>Good load</small>':'<span class="te">పనికిరానిది</span><small>Not useful</small>';
  $('kg').textContent=nf(t);$('mkg').textContent=nf(ok?g:t);$('wkg').textContent=nf(w)+' kg';$('skg').textContent=nf(s)+' kg';$('gkg').textContent=nf(g)+' kg';
  for(var i=0;i<100;i++){var c=cells[i],a=Math.min(1,Math.max(0,wp-i)),b=Math.min(1,Math.max(0,wp+sp-i));
   c.style.background='linear-gradient(to top,var(--cw) '+a*100+'%,var(--cs) '+a*100+'% '+b*100+'%,var(--cg) '+b*100+'%)'}
@@ -73,6 +83,7 @@ ids.forEach(function(k){var n=$(k),r=document.querySelector('[data-for='+k+']');
  r.addEventListener('input',function(){n.value=r.value;touched();calc()})});
 $('rate').addEventListener('input',function(){touched();calc()});$('per').addEventListener('change',calc);
 calc();
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;if(seen&&due&&was)party()},{threshold:.15}).observe($('res'));
 })();
 </script></main><section id="contact" class="contact alt"><div class="wrap">
 <h2>Contact</h2><span class="te">సంప్రదించండి</span>
