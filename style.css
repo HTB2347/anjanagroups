@@ -226,3 +226,25 @@ footer :focus-visible,.stats :focus-visible,.soon :focus-visible,.path:not(.ligh
 .calc [hidden]{display:none}
 .calcband{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff9ee;border:1px solid rgba(181,127,31,.45);border-radius:14px;padding:26px 28px}
 .calcband h3{margin:0;color:var(--maroon);font-size:21px}.calcband p{margin:4px 0 0;color:#5b2a31}
+
+.gpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:26px}
+.gpick label{cursor:pointer;background:#fff9ee;border:2px solid rgba(181,127,31,.35);border-radius:14px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:border-color .15s,transform .15s,box-shadow .15s;min-height:120px;justify-content:center}
+.gpick label:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(86,14,25,.08)}
+.gpick input{position:absolute;opacity:0;pointer-events:none}
+.gpick input:checked+label{border-color:var(--maroon);background:#fff;box-shadow:0 0 0 3px rgba(86,14,25,.12)}
+.gpick input:focus-visible+label{outline:3px solid var(--maroon);outline-offset:3px}
+.gpick .em{font-size:30px;line-height:1}.gpick b{color:var(--maroon);font-size:15px}.gpick .te{color:var(--red);font-size:13px}
+.gres{margin-top:26px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.gres>div{background:#fff9ee;border:1px solid rgba(181,127,31,.35);border-radius:14px;padding:22px}
+.gres h3{margin:0 0 4px;color:var(--maroon);font-size:19px}.gres h3 .te{display:block;color:var(--red);font-size:14px;font-weight:500}
+.gres ul{list-style:none;padding:0;margin:14px 0 0}.gres li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed rgba(181,127,31,.3)}
+.gres li:before{content:"✓";color:#fff;background:#2e7d32;border-radius:50%;width:20px;height:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px}
+.gres li .te{display:block;color:#5b2a31;font-size:13px}
+.gbadge{display:inline-block;background:var(--maroon);color:var(--gold);border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px;margin-top:10px}
+.gfact{font-size:14px;color:#5b2a31;margin-top:12px}.gfact .te{display:block}
+.gform{display:grid;gap:12px}.gform label{font-size:13px;font-weight:600;color:var(--label);display:block}
+.gform label .te{font-weight:500;color:var(--red)}
+.gform input,.gform select{width:100%;font:500 16px Inter,"Noto Sans Telugu",sans-serif;color:var(--maroon);padding:11px 12px;border:1.5px solid var(--brass);border-radius:10px;background:#fff;margin-top:4px}
+.gform .btn{width:100%;background:#1f7a3f;color:#fff;border:0;cursor:pointer;font:600 16px Inter,"Noto Sans Telugu",sans-serif;margin-top:6px;gap:8px;flex-wrap:wrap;justify-content:center}
+.gform small{color:#6b4148;font-size:12.5px}
+@media(max-width:720px){.gpick{grid-template-columns:1fr 1fr}.gres{grid-template-columns:1fr}}
