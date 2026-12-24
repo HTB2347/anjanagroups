@@ -157,6 +157,18 @@ footer{text-align:left;padding:46px 0 26px}
 footer .row{justify-content:space-between;align-items:center;margin-top:18px}
 footer .share{margin-top:0}
 @media(max-width:720px){.fgrid{grid-template-columns:1fr;gap:22px}footer .row{justify-content:flex-start}}
+/* ux review fixes 24 Dec */
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px}
+footer :focus-visible,.stats :focus-visible,.soon :focus-visible,.path:not(.light):focus-visible,.pagehead :focus-visible,.ig :focus-visible,.cta-box :focus-visible,.bar :focus-visible{outline-color:var(--gold)}
+.path.light .k{color:var(--label)}
+.lead a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fgrid a{padding:8px 0}
+.stats a{font-size:12.5px;padding:8px 0 2px;display:inline-block}
+.post .k{font-size:12px}.fgrid small{font-size:12.5px}
+.bar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+.bar a svg{width:18px;height:18px}
+@media(max-width:720px){.hero .btns{flex-direction:column;align-items:center}.hero .btns .btn{width:min(280px,100%)}}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr;gap:10px}.stats div{padding:16px 12px}.stats b{font-size:24px}.stats span{font-size:13px}}
 /* loss calculator */
 .calc{--cw:#4C9BC7;--cs:#A0644A;--cg:#F3DFAE;padding:40px 0 60px}
 .cg{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
