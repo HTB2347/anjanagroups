@@ -275,9 +275,9 @@ footer :focus-visible,.stats :focus-visible,.soon :focus-visible,.path:not(.ligh
 .mxh .mxw{position:relative;z-index:2;padding:0 20px;pointer-events:none}.mxh .mxw a{pointer-events:auto}
 .mxh h1{font:700 clamp(46px,9vw,140px)/.92 Cinzel,serif;margin:0;letter-spacing:-.02em;text-shadow:0 10px 60px rgba(0,0,0,.6)}
 .mxh h1 i{font-style:normal;color:#E0AC45}
-.mxh h1{animation:bl 1.6s 2.5s cubic-bezier(.2,.7,.2,1) both}@keyframes bl{from{opacity:0;filter:blur(18px);transform:scale(1.08)}}
+.mxh h1{animation:bl 1.6s cubic-bezier(.2,.7,.2,1) both}@keyframes bl{from{opacity:0;filter:blur(18px);transform:scale(1.08)}}
 .mxh p{font:500 clamp(18px,2vw,24px) "Noto Sans Telugu";color:#f2dcb4;margin:18px 0 0}
-.mxh p,.mxh .mxc,.mxh .mxi{animation:fd 1.2s 3s both}@keyframes fd{from{opacity:0;transform:translateY(14px)}}
+.mxh p,.mxh .mxc,.mxh .mxi{animation:fd 1.2s .7s both}@keyframes fd{from{opacity:0;transform:translateY(14px)}}
 .mxc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 .mxi{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:13px;color:#E0AC45;display:flex;flex-direction:column;align-items:center;gap:8px}
 .mxi i{width:2px;height:40px;background:linear-gradient(#E0AC45,transparent);animation:dr 1.8s infinite}@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
